@@ -1,0 +1,121 @@
+{
+    "manifestVersion": 1,
+    "id": "extension-template",
+    "name": "Template para extensiones de Azure DevOps",
+    "version": "0.0.1",
+    "publisher": "your-publisher",
+    "targets": [
+        {
+            "id": "Microsoft.VisualStudio.Services" 
+        }
+    ],    
+    "description": "Template para crear extensiones de Azure DevOps con tareas personalizadas en Node y Python",
+    "categories": [
+        "Azure Pipelines"
+    ],
+   "tags": [                         
+    "print",
+    "logging",
+    "debug",
+    "tasks",
+    "utilities"
+	  ],
+    "icons": {
+        "default": "static/logo.png"        
+    },
+
+    "contributions": [ 
+        {
+            "id": "my-custom-task", 
+            "type": "ms.vss-distributed-task.task", 
+            "targets": [
+                "ms.vss-distributed-task.tasks" 
+            ],
+            "properties": {
+                "name": "tasks/my-custom-task"
+            }
+        },
+        {
+            "id": "my-custom-task-python", 
+            "type": "ms.vss-distributed-task.task", 
+            "targets": [
+                "ms.vss-distributed-task.tasks" 
+            ],
+            "properties": {
+                "name": "tasks/my-custom-task-python"
+            }
+        },
+        {
+            "id": "my-custom-svc",
+            "description": "My Custom Service Connection",
+            "type": "ms.vss-endpoint.service-endpoint-type",
+            "targets": ["ms.vss-endpoint.endpoint-types"],
+            "properties": {
+                "name": "my-custom-svc",
+                "displayName": "My Custom Service Connection",
+                "authenticationSchemes": [
+                    {
+                        "type": "ms.vss-endpoint.endpoint-auth-scheme-none",
+                        "inputDescriptors": [
+                            {
+                                "id": "customString",
+                                "name": "Custom String Field",
+                                "description": "Enter a string value.",
+                                "inputMode": "textbox",
+                                "isConfidential": false,
+                                "validation": {
+                                    "isRequired": true,
+                                    "dataType": "string"
+                                }
+                            },
+                            {
+                                "id": "customBoolean",
+                                "name": "Enable Feature",
+                                "description": "Check this box to enable the feature.",
+                                "inputMode": "checkbox",
+                                "isConfidential": false,
+                                "validation": {
+                                    "isRequired": false,
+                                    "dataType": "boolean"
+                                }
+                            },
+                            {
+                                "id": "customMultiLine",
+                                "name": "Custom Multi-line Field",
+                                "description": "Enter multiple lines of text.",
+                                "inputMode": "textarea",
+                                "isConfidential": false,
+                                "validation": {
+                                    "isRequired": false,
+                                    "dataType": "string"
+                                }
+                            },
+                            {
+                                "id": "customSecureString",
+                                "name": "Secure Token",
+                                "description": "Enter a secure token. This value will be encrypted.",
+                                "inputMode": "passwordbox",
+                                "isConfidential": true,
+                                "validation": {
+                                    "isRequired": true,
+                                    "dataType": "string"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "helpMarkDown": "<a href=\"url-to-documentation\" target=\"_blank\"><b>Learn More</b></a>"
+            }
+        }
+        
+    ],
+
+    "files": [
+        {
+            "path": "tasks/my-custom-task/dist" 
+        },
+        {
+            "path": "tasks/my-custom-task-python/dist" 
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+stages:
+  - stage: deploy_dev
+    displayName: 'Deploy Dev'
+    variables:
+      Extension.Name: $(Extension.DefaultName) - $(Extension.Tag.Dev)
+      Extension.Tag : $(Extension.Tag.Dev)
+    jobs:
+      - job: Build
+        pool:
+          vmImage: 'ubuntu-latest' # o tu pool de agentes self-hosted
+        steps:
+          - template: build.yml
+      - job: Release
+        dependsOn: Build
+        pool:
+          vmImage: 'ubuntu-latest'
+          demands:
+            - npm
+        steps:
+          - template: publish.yaml
+            parameters:
+              extensionExists: ${{ parameters.extensionExistsDev }}
+
+  - stage: acceptance_test
+    displayName: 'Acceptance Test'
+    dependsOn: [deploy_dev]
+    jobs:
+      - template: validation.yaml
+
+  - ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+    - stage: deploy_pdn
+      displayName: 'Deploy PDN'
+      dependsOn: [acceptance_test]
+      variables:
+        Extension.Name: $(Extension.DefaultName) - $(Extension.Tag.Pdn)
+        Extension.Tag : $(Extension.Tag.Pdn)
+      jobs:
+        - job: Build
+          pool:
+            vmImage: 'ubuntu-latest' # o tu pool de agentes self-hosted
+          steps:
+            - template: build.yml
+        - job: Release
+          dependsOn: Build
+          pool:
+            vmImage: 'ubuntu-latest'
+            demands:
+              - npm
+          steps:
+            - template: publish.yaml
+              parameters:
+                extensionExists: ${{ parameters.extensionExistsPdn }}
+
+    - stage: user_validation
+      displayName: 'User Validation'
+      dependsOn: [deploy_pdn]
+      jobs:
+        - template: validation.yaml

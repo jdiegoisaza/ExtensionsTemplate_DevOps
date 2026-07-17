@@ -1,0 +1,73 @@
+steps:
+  - checkout: none
+  - task: DownloadBuildArtifacts@1
+    displayName: Download Artifact
+    inputs:
+      buildType: 'current'
+      downloadType: 'single'
+      artifactName: 'Extension'
+      downloadPath: '$(System.ArtifactsDirectory)'
+
+  - task: TfxInstaller@3
+    inputs:
+      version: v0.12.x
+
+  - task: QueryAzureDevOpsExtensionVersion@5
+    name: queryVersion # Asigna un nombre a la tarea para acceder a sus variables de salida
+    continueOnError: true
+    inputs:
+      connectTo: 'VsTeam'
+      connectedServiceName: 'marketplace-service-connection'
+      publisherId: '$(Extension.Publisher)'
+      extensionId: '$(Extension.Id)'
+      extensionTag: '$(Extension.Tag)'
+      versionAction: '$(Extension.Update)'
+  - script: |
+      echo $(queryVersion.Extension.Version)
+      echo "¿La extensión ya existe?: ${{ parameters.extensionExists }}"
+  # Publicar la extensión dependiendo del valor de extensionExists
+  - ${{ if eq(parameters.extensionExists, true) }}:
+    - task: PublishAzureDevOpsExtension@5
+      displayName: "Actualizar extensión existente"
+      inputs:
+        connectTo: 'VsTeam'
+        connectedServiceName: 'marketplace-service-connection'
+        fileType: 'vsix'
+        vsixFile: '$(System.ArtifactsDirectory)/Extension/*.vsix'
+        publisherId: '$(Extension.Publisher)'
+        extensionId: '$(Extension.Id)'
+        extensionTag: '$(Extension.Tag)'
+        extensionName: '$(Extension.Name)'
+        extensionVersion: '$(queryVersion.Extension.Version)'
+        updateTasksId: true
+        extensionVisibility: 'private'
+        extensionPricing: 'free'
+        shareWith: '$(Extension.Organization)'
+
+    - task: IsAzureDevOpsExtensionValid@5
+      inputs:
+        connectTo: 'VsTeam'
+        connectedServiceName: 'marketplace-service-connection'
+        method: 'id'
+        publisherId: '$(extension.publisher)'
+        extensionId: '$(Extension.Id)'
+        extensionTag: '$(extension.Tag)'
+        extensionVersion: '$(queryVersion.Extension.Version)'
+
+  - ${{ if eq(parameters.extensionExists, false) }}:
+    - task: PublishAzureDevOpsExtension@5
+      displayName: "Publicar nueva extensión"
+      inputs:
+        connectTo: 'VsTeam'
+        connectedServiceName: 'marketplace-service-connection'
+        fileType: 'vsix'
+        vsixFile: '$(System.ArtifactsDirectory)/Extension/*.vsix'
+        publisherId: '$(Extension.Publisher)'
+        extensionId: '$(Extension.Id)'
+        extensionTag: '$(Extension.Tag)'
+        extensionName: '$(Extension.Name)'
+        extensionVersion: '1.0.0'
+        updateTasksId: true
+        extensionVisibility: 'private'
+        extensionPricing: 'free'
+        shareWith: '$(Extension.Organization)'

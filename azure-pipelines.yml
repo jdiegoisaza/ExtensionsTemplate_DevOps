@@ -1,0 +1,24 @@
+name: $(Build.SourceBranchName).$(date:yyyyMMdd)$(rev:.r)
+
+parameters:
+  - name: extensionExistsDev
+    type: boolean
+    default: true
+    displayName: "La extensión ya existe en desa"
+  - name: extensionExistsPdn
+    type: boolean
+    default: true
+    displayName: "La extensión ya existe en pdn"
+
+
+variables:
+  - template: pipelines/vars.yml
+
+trigger: none
+
+stages:
+  - template: pipelines/deploy.yml
+    parameters:
+      extensionExistsDev: ${{ parameters.extensionExistsDev }}
+      extensionExistsPdn: ${{ parameters.extensionExistsPdn }}
+  

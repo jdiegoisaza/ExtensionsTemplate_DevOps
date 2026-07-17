@@ -1,0 +1,27 @@
+variables:
+  - group: DevOps Security
+  - name: author
+    value: '$(extension.author)'
+  - name: helpMarkDown
+    value: '$(Build.BuildNumber)'
+  - name: tags.0
+    value: '$(Build.BuildNumber)'
+  - name: Extension.Author
+    value: 'DevOps Team'
+  - name: Extension.Version
+    value: '1.0.0'
+  - name: Extension.Id
+    value: 'template-extension' # Se debe actualizar
+  - name: Extension.Update
+    value: 'Patch' # Patch, Minor o Major
+  - name: Extension.Publisher
+    value: 'your-publisher' # Publisher del Marketplace
+  - name: Extension.Organization
+    value: 'your-organization' # Organización de Azure DevOps
+  - name: Extension.Tag.Dev
+    value: 'dev'
+  - name: Extension.Tag.Pdn
+    value: 'pdn'
+  - name: Extension.DefaultName
+    value: 'Template Extension Dummy' # Se debe actualizar
+

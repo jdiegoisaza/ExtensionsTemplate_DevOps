@@ -1,0 +1,30 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+    "id": "308e7002-41f8-45f5-9511-fed749a44e1b",
+    "name": "my-custom-task-python-#{extension.tag}#",
+    "instanceNameFormat": "Ejecutando tarea dummy en python",
+    "friendlyName": "python custom task #{extension.tag}#",
+    "description": "Task demo para Azure DevOps en python",
+    "helpMarkDown": "[Más info](https://docs.microsoft.com/en-us/azure/devops/extend/develop/add-build-task?view=azure-devops)",
+    "category": "Utility",
+    "author": "your-publisher",
+    "version": {
+        "Major": 0,
+        "Minor": 1,
+        "Patch": 0
+    },
+    "inputs": [
+        {
+            "name": "textInput",
+            "type": "string",
+            "label": "Texto simple",
+            "defaultValue": "Valor por defecto",
+            "required": true
+        }
+    ],
+    "execution": {
+        "Node20_1": {
+            "target": "index.js"
+        }
+    }
+}

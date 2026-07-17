@@ -1,0 +1,114 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+    "id": "308e7002-41f8-45f5-9511-fed749a44e1a",
+    "name": "my-custom-task-#{extension.tag}#",
+    "instanceNameFormat": "Ejecutando tarea dummy...",
+    "friendlyName": "dummy custom task #{extension.tag}#",
+    "description": "Task demo para aprender tipos de inputs en Azure DevOps",
+    "helpMarkDown": "[Más info](https://docs.microsoft.com/en-us/azure/devops/extend/develop/add-build-task?view=azure-devops)",
+    "category": "Utility",
+    "author": "your-publisher",
+    "version": {
+        "Major": 0,
+        "Minor": 1,
+        "Patch": 0
+    },
+    "groups": [
+        {
+            "name": "basic_group",
+            "displayName": "Configuración Básica",
+            "isExpanded": true
+        },
+        {
+            "name": "advanced_group",
+            "displayName": "Configuración Avanzada",
+            "isExpanded": false,
+            "visibleRule": "showAdvanced == true"
+        }
+    ],
+    "inputs": [
+        {
+            "name": "showAdvanced",
+            "type": "boolean",
+            "label": "Mostrar opciones avanzadas?",
+            "defaultValue": "false",
+            "helpMarkDown": "Activa para ver inputs avanzados"
+        },
+        {
+            "name": "textInput",
+            "type": "string",
+            "label": "Texto simple",
+            "defaultValue": "Valor por defecto",
+            "required": true,
+            "groupName": "basic_group"
+        },
+        {
+            "name": "multilineText",
+            "type": "multiLine",
+            "label": "Texto multilínea",
+            "properties": {
+                "resizable": true,
+                "rows": "4"
+            },
+            "groupName": "basic_group"
+        },
+        {
+            "name": "dropdown",
+            "type": "pickList",
+            "label": "Selector (dropdown)",
+            "defaultValue": "option2",
+            "options": {
+                "option1": "Opción 1",
+                "option2": "Opción 2",
+                "option3": "Opción 3"
+            },
+            "groupName": "basic_group"
+        },
+        {
+            "name": "radioButtons",
+            "type": "radio",
+            "label": "Botones de radio",
+            "defaultValue": "mid",
+            "options": {
+                "low": "Baja prioridad",
+                "mid": "Media prioridad",
+                "high": "Alta prioridad"
+            },
+            "groupName": "basic_group"
+        },
+        {
+            "name": "filePath",
+            "type": "filePath",
+            "label": "Ruta de archivo",
+            "required": false,
+            "visibleRule": "showAdvanced == true",
+            "groupName": "advanced_group"
+        },
+        {
+            "name": "serviceConnection",
+            "type": "connectedService:my-custom-svc",
+            "label": "Conexión de servicio",
+            "required": true
+        },
+        {
+            "name": "enableFeatureX",
+            "type": "boolean",
+            "label": "Activar Feature X?",
+            "defaultValue": "false",
+            "groupName": "advanced_group"
+        },
+        {
+            "name": "featureXDetails",
+            "type": "string",
+            "label": "Detalles de Feature X",
+            "required": true,
+            "visibleRule": "enableFeatureX == true",
+            "groupName": "advanced_group"
+        }
+    ],
+    "execution": {
+        "Node20_1": {
+            "target": "index.js"
+        }
+    }
+}
